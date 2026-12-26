@@ -71,7 +71,27 @@ export default function App() {
 
     ScrollTrigger.refresh();
 
+    // Smooth Lenis anchor navigation for internal # links
+    const onAnchorClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest('a[href^="#"]') as HTMLAnchorElement | null;
+      if (!target) return;
+      const hash = target.getAttribute('href');
+      if (!hash) return;
+      if (hash === '#') {
+        e.preventDefault();
+        lenis.scrollTo(0, { duration: 1.1 });
+        return;
+      }
+      const el = document.querySelector(hash);
+      if (el instanceof HTMLElement) {
+        e.preventDefault();
+        lenis.scrollTo(el, { duration: 1.1 });
+      }
+    };
+    document.addEventListener('click', onAnchorClick);
+
     return () => {
+      document.removeEventListener('click', onAnchorClick);
       revealCtx.revert();
       lenis.destroy();
       gsap.ticker.remove(updateLenis);

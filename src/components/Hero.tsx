@@ -20,6 +20,7 @@ export const Hero: React.FC<HeroProps> = ({ readyToAnimate }) => {
   const statsRef = useRef<HTMLDivElement>(null);
   const sideCardRef = useRef<HTMLDivElement>(null);
   const [typedCount, setTypedCount] = useState<number>(0);
+  const [metrics, setMetrics] = useState({ latency: 0, years: 0, vat: 0 });
 
   useEffect(() => {
     if (!readyToAnimate) return;
@@ -27,6 +28,7 @@ export const Hero: React.FC<HeroProps> = ({ readyToAnimate }) => {
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) {
       setTypedCount(TOTAL_CHARS);
+      setMetrics({ latency: 40, years: 3, vat: 100 });
       gsap.set([subtitleRef.current, statsRef.current, sideCardRef.current], {
         opacity: 1,
         y: 0,
@@ -36,14 +38,17 @@ export const Hero: React.FC<HeroProps> = ({ readyToAnimate }) => {
     }
 
     const ctx = gsap.context(() => {
-      const counter = { chars: 0 };
+      const counter = { chars: 0, latency: 0, years: 0, vat: 0 };
       const tl = gsap.timeline({
         scrollTrigger: {
           trigger: containerRef.current,
           start: 'top 90%',
           end: 'top 25%',
           scrub: 8,
-          onLeave: () => setTypedCount(TOTAL_CHARS),
+          onLeave: () => {
+            setTypedCount(TOTAL_CHARS);
+            setMetrics({ latency: 40, years: 3, vat: 100 });
+          },
         },
       });
 
@@ -72,11 +77,30 @@ export const Hero: React.FC<HeroProps> = ({ readyToAnimate }) => {
         '-=0.4'
       );
 
+      tl.to(
+        counter,
+        {
+          latency: 40,
+          years: 3,
+          vat: 100,
+          duration: 0.55,
+          ease: 'power2.out',
+          onUpdate: () => {
+            setMetrics({
+              latency: Math.round(counter.latency),
+              years: Math.round(counter.years),
+              vat: Math.round(counter.vat),
+            });
+          },
+        },
+        '-=0.45'
+      );
+
       tl.fromTo(
         sideCardRef.current,
         { opacity: 0, x: 24 },
         { opacity: 1, x: 0, duration: 0.55, ease: 'power3.out' },
-        '-=0.45'
+        '-=0.55'
       );
     }, containerRef);
 
@@ -179,8 +203,8 @@ export const Hero: React.FC<HeroProps> = ({ readyToAnimate }) => {
               style={{ textWrap: 'balance' }}
             >
               Software developer with 3+ years delivering multi-tenant platforms, high-concurrency
-              SQL Server schemas, and real-time SignalR communication channels. Engineered Crystal POS and MetFlora
-              for the Omani market with bilingual Arabic/English interfaces and automated VAT compliance.
+              SQL Server schemas, and real-time SignalR communication channels. Engineered production
+              POS, LIMS, HRMS, and live telemetry systems with bilingual EN/AR interfaces.
             </p>
           </div>
 
@@ -243,7 +267,7 @@ export const Hero: React.FC<HeroProps> = ({ readyToAnimate }) => {
         >
           <div>
             <div className="font-mono text-3xl sm:text-4xl font-bold text-[#F4F4F5] tabular-nums">
-              &gt;40%
+              &gt;{metrics.latency}%
             </div>
             <div className="text-xs font-mono text-[#71717A] mt-1">
               Query latency reduction via CTEs & stored procedures
@@ -252,7 +276,7 @@ export const Hero: React.FC<HeroProps> = ({ readyToAnimate }) => {
 
           <div>
             <div className="font-mono text-3xl sm:text-4xl font-bold text-[#F4F4F5] tabular-nums">
-              3+ YRS
+              {metrics.years}+ YRS
             </div>
             <div className="text-xs font-mono text-[#71717A] mt-1">
               Full-stack production development experience
@@ -261,10 +285,10 @@ export const Hero: React.FC<HeroProps> = ({ readyToAnimate }) => {
 
           <div>
             <div className="font-mono text-3xl sm:text-4xl font-bold text-[#FF4800] tabular-nums">
-              100%
+              {metrics.vat}%
             </div>
             <div className="text-xs font-mono text-[#71717A] mt-1">
-              Automated VAT & double-entry tax reconciliation
+              Real-time SignalR sync &amp; atomic SQL transaction integrity
             </div>
           </div>
 
@@ -273,7 +297,7 @@ export const Hero: React.FC<HeroProps> = ({ readyToAnimate }) => {
               EN / AR
             </div>
             <div className="text-xs font-mono text-[#71717A] mt-1">
-              Bilingual RTL/LTR accessibility for Omani enterprises
+              Bilingual RTL/LTR &amp; responsive enterprise interfaces
             </div>
           </div>
         </div>

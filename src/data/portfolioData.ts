@@ -1,4 +1,4 @@
-import { Project, ExperienceItem, EducationItem } from '../types';
+import { Project, ExperienceItem, EducationItem, PersonalProject } from '../types';
 
 export const PERSONAL_INFO = {
   name: "Saiyed Arshad",
@@ -215,5 +215,104 @@ export const TECHNICAL_SKILLS = [
   {
     category: "DevOps & Infrastructure",
     skills: ["IIS Server", "Git", "GitHub", "FTP/SSH Deployment", "Visual Studio", "Production Pipelines"]
+  }
+];
+
+export const PERSONAL_PROJECTS: PersonalProject[] = [
+  {
+    id: "airdesk",
+    title: "AirDesk",
+    category: "Computer Vision / Desktop",
+    summary: "Turns a standard Windows webcam into a touchless Air Mouse using real-time hand tracking, gesture recognition, and native Windows SendInput cursor/click control.",
+    stack: ["Python", "MediaPipe", "OpenCV", "Windows SendInput"],
+    githubUrl: "https://github.com/sayedarshad2003/AirDesk"
+  },
+  {
+    id: "smart-connect",
+    title: "Smart Connect",
+    category: "Cross-Device Continuity",
+    summary: "Windows + Android continuity app featuring QR pairing, low-latency remote touchpad & keyboard input, clipboard sync, and audio streaming.",
+    stack: ["TypeScript", "React Native", "WebSockets", "Windows Desktop"],
+    githubUrl: "https://github.com/sayedarshad2003/smart-connect"
+  },
+  {
+    id: "motion-tracker",
+    title: "MotionTracker",
+    category: "Real-Time Pose & Unity",
+    summary: "Real-time motion capture backend using MediaPipe HolisticLandmarker for full-body pose estimation, 3D hand tracking, and face blendshapes for Unity 6 LTS.",
+    stack: ["Python", "MediaPipe", "Unity 6", "WebSockets"],
+    githubUrl: "https://github.com/sayedarshad2003/MotionTracker"
+  },
+  {
+    id: "insta-chat-bot",
+    title: "Insta Chat Bot",
+    category: "RAG / Local AI",
+    summary: "Retrieval-augmented chatbot built from Instagram DM JSON exports, powered by a local SQLite FTS5 memory index with Gemini, OpenAI, or Ollama backends.",
+    stack: ["Python", "SQLite FTS5", "RAG", "Gemini / Ollama"],
+    githubUrl: "https://github.com/sayedarshad2003/insta-chat-bot"
+  },
+  {
+    id: "ninja-os",
+    title: "Ninja OS",
+    category: "BLE / Hardware Bridge",
+    summary: "Android BLE bridge (NinjaBridge) and Windows PC companion controller for inspecting and controlling the Fire-Boltt Ninja 3 smartwatch over ADB or Wi-Fi.",
+    stack: ["Python", "Android BLE", "ADB", "Local Socket"],
+    githubUrl: "https://github.com/sayedarshad2003/ninja-os"
+  },
+  {
+    id: "gms-gitstudio",
+    title: "GitStudio (GMS)",
+    category: "Developer Tooling",
+    summary: "Developer-grade repository management dashboard built with React, Vite, and TypeScript, backed by a REST API and safe Git process runner.",
+    stack: ["React", "TypeScript", "Vite", "Express / .NET"],
+    githubUrl: "https://github.com/sayedarshad2003/GMS"
+  },
+  {
+    id: "jamtogether",
+    title: "JamTogether",
+    category: "Realtime Web App",
+    summary: "Collaborative real-time web application built with React, Vite, and an Express backend for synchronized multi-user sessions.",
+    stack: ["React", "TypeScript", "Vite", "Express"],
+    githubUrl: "https://github.com/sayedarshad2003/JamTogether-"
+  },
+  {
+    id: "online-mafia",
+    title: "OnlineMafia",
+    category: "Multiplayer Game",
+    summary: "Real-time multiplayer social deduction game built with React, Vite, and an Express server.",
+    stack: ["React", "TypeScript", "Vite", "Express"],
+    githubUrl: "https://github.com/sayedarshad2003/OnlineMafia"
+  },
+  {
+    id: "huss-huss-detector",
+    title: "Huss-Huss Detector",
+    category: "Browser Vision",
+    summary: "Real-time webcam hand blade-cut gesture detector running in the browser with React, Vite, and Google MediaPipe Hand Landmarker.",
+    stack: ["React", "Vite", "@mediapipe/tasks-vision"],
+    githubUrl: "https://github.com/sayedarshad2003/huss-huss-detector"
+  },
+  {
+    id: "binary-converter",
+    title: "Binary Converter",
+    category: "Web Utility",
+    summary: "Interactive number-system and binary conversion web utility built with React 19, TypeScript, and Vite.",
+    stack: ["React 19", "TypeScript", "Vite"],
+    githubUrl: "https://github.com/sayedarshad2003/binary-converter"
+  },
+  {
+    id: "expense-manager",
+    title: "Expense Manager",
+    category: "Personal Finance",
+    summary: "Personal expense tracking web application built with React, TypeScript, and Vite.",
+    stack: ["React", "TypeScript", "Vite"],
+    githubUrl: "https://github.com/sayedarshad2003/expense-manager"
+  },
+  {
+    id: "silver-oak-accounting",
+    title: "Silver Oak Accounting",
+    category: "Client Web",
+    summary: "Responsive accounting & tax advisory website showcasing US GAAP bookkeeping, multi-state tax preparation, and fractional CFO services.",
+    stack: ["HTML5", "CSS3", "JavaScript"],
+    githubUrl: "https://github.com/sayedarshad2003/silver-oak-accounting"
   }
 ];

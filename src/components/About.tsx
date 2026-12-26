@@ -36,8 +36,8 @@ export const About: React.FC = () => {
                 <span className="text-[#F4F4F5]">Multi-Tenant .NET & SQL</span>
               </div>
               <div className="flex justify-between text-[#A1A1AA]">
-                <span>REGIONAL TAX/GST</span>
-                <span className="text-[#FF4800]">India GST Compliance</span>
+                <span>RUNTIME FOCUS</span>
+                <span className="text-[#FF4800]">High-Concurrency &amp; Real-Time</span>
               </div>
             </div>
           </div>
@@ -49,9 +49,9 @@ export const About: React.FC = () => {
             </p>
 
             <p className="text-[#A1A1AA]">
-              When an Omani boutique or supermarket rings up a customer, the POS terminal has to scan the barcode,
-              calculate the 5% VAT rate according to tax authority guidelines, print the thermal receipt, and record
-              the transaction in the double-entry ledger without making the cashier wait. That is what I build.
+              Whether it is a multi-branch retail POS processing concurrent checkouts, a gaming arena
+              tracking live station telemetry, or a clinical lab verifying specimen custody, the system
+              has to stay fast, atomic, and reliable under load without making users wait. That is what I build.
             </p>
 
             <p className="text-[#A1A1AA]">
@@ -67,13 +67,13 @@ export const About: React.FC = () => {
             </p>
 
             <div className="pt-4 grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
-              <div className="p-4 bg-[#141418] border border-[#27272A]">
+              <div data-reveal className="p-4 bg-[#141418] border border-[#27272A]">
                 <span className="text-[#FF4800] block mb-1">01 / RELIABILITY OVER FLASH</span>
                 <span className="text-[#A1A1AA]">
                   Production software must remain stable during high-volume hours. No unhandled edge cases or memory leaks.
                 </span>
               </div>
-              <div className="p-4 bg-[#141418] border border-[#27272A]">
+              <div data-reveal className="p-4 bg-[#141418] border border-[#27272A]">
                 <span className="text-[#FF4800] block mb-1">02 / MEASURED PERFORMANCE</span>
                 <span className="text-[#A1A1AA]">
                   Query speed matters. A 40% reduction in reporting latency means business decisions happen in real time.

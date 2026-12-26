@@ -4,6 +4,8 @@ import { PERSONAL_INFO } from '../data/portfolioData';
 export const Navbar: React.FC = () => {
   const [KolkataTime, setKolkataTime] = useState<string>('');
   const [isScrolled, setIsScrolled] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState<string>('');
 
   useEffect(() => {
     const updateTime = () => {
@@ -30,13 +32,34 @@ export const Navbar: React.FC = () => {
     const interval = setInterval(updateTime, 1000);
 
     const onScroll = () => {
-      setIsScrolled(window.scrollY > 40);
+      const y = window.scrollY;
+      setIsScrolled(y > 40);
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0);
     };
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
+
+    const sectionIds = ['work', 'experience', 'skills', 'about'];
+    const sectionObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(entry.target.id);
+          }
+        }
+      },
+      { rootMargin: '-35% 0px -50% 0px', threshold: 0 }
+    );
+    for (const id of sectionIds) {
+      const el = document.getElementById(id);
+      if (el) sectionObserver.observe(el);
+    }
 
     return () => {
       clearInterval(interval);
       window.removeEventListener('scroll', onScroll);
+      sectionObserver.disconnect();
     };
   }, []);
 
@@ -58,18 +81,25 @@ export const Navbar: React.FC = () => {
 
         {/* Zone 2: 4-6 clean text navigation links */}
         <nav className="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-wider text-[#A1A1AA]">
-          <a href="#work" className="hover-draw-line hover:text-[#F4F4F5] transition-colors">
-            Selected Work
-          </a>
-          <a href="#experience" className="hover-draw-line hover:text-[#F4F4F5] transition-colors">
-            Experience
-          </a>
-          <a href="#skills" className="hover-draw-line hover:text-[#F4F4F5] transition-colors">
-            Technical Core
-          </a>
-          <a href="#about" className="hover-draw-line hover:text-[#F4F4F5] transition-colors">
-            About
-          </a>
+          {[
+            { id: 'work', label: 'Selected Work' },
+            { id: 'experience', label: 'Experience' },
+            { id: 'skills', label: 'Technical Core' },
+            { id: 'about', label: 'About' },
+          ].map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              className={`hover-draw-line transition-colors flex items-center gap-1.5 ${
+                activeSection === item.id ? 'text-[#F4F4F5]' : 'hover:text-[#F4F4F5]'
+              }`}
+            >
+              {activeSection === item.id && (
+                <span className="w-1 h-1 rounded-full bg-[#FF4800]" aria-hidden="true" />
+              )}
+              <span>{item.label}</span>
+            </a>
+          ))}
         </nav>
 
         {/* Zone 3: 1-2 primary actions (Kolkata Time + Contact Action) */}
@@ -89,6 +119,12 @@ export const Navbar: React.FC = () => {
           </a>
         </div>
       </div>
+      {/* Hairline Scroll Progress Bar */}
+      <div
+        aria-hidden="true"
+        className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#FF4800] origin-left pointer-events-none"
+        style={{ transform: `scaleX(${scrollProgress})` }}
+      />
     </header>
   );
 };

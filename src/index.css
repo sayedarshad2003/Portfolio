@@ -95,6 +95,30 @@ html.lenis, html.lenis body {
   transform-origin: bottom left;
 }
 
+/* Subtle SVG blueprint animations */
+@keyframes svgDashFlow {
+  to {
+    stroke-dashoffset: -24;
+  }
+}
+
+@keyframes svgPulseSoft {
+  0%, 100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.95;
+  }
+}
+
+.svg-dash-flow {
+  animation: svgDashFlow 1.4s linear infinite;
+}
+
+.svg-pulse-soft {
+  animation: svgPulseSoft 2.4s ease-in-out infinite;
+}
+
 /* Reduced motion calming */
 @media (prefers-reduced-motion: reduce) {
   *, ::before, ::after {

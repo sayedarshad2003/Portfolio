@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { PROJECTS } from '../data/portfolioData';
+import { PROJECTS, PERSONAL_PROJECTS } from '../data/portfolioData';
 import { Project } from '../types';
 import { ProjectIllustration } from './ProjectIllustrations';
 
@@ -293,6 +293,80 @@ export const SelectedWork: React.FC<SelectedWorkProps> = ({ onSelectProject }) =
                 </span>
               </div>
             </div>
+          ))}
+        </div>
+      </div>
+
+      {/* PERSONAL & INDEPENDENT OPEN-SOURCE PROJECTS */}
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 py-20 border-t border-[#27272A]">
+        <div data-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div>
+            <div className="flex items-center gap-2 text-xs font-mono text-[#FF4800] uppercase tracking-wider mb-2">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#FF4800]" />
+              <span>INDEPENDENT BUILDS // GITHUB</span>
+            </div>
+            <h3 className="font-serif text-3xl sm:text-5xl text-[#F4F4F5] tracking-tight">
+              Personal &amp; Open-Source Projects
+            </h3>
+            <p className="font-sans text-sm sm:text-base text-[#A1A1AA] mt-2 max-w-2xl">
+              Independent experiments in computer vision, cross-device continuity, local AI,
+              and interactive web apps — separate from commercial office deliverables.
+            </p>
+          </div>
+          <a
+            href="https://github.com/sayedarshad2003"
+            target="_blank"
+            rel="noreferrer"
+            data-cursor-interactive="true"
+            className="text-xs font-mono uppercase tracking-wider text-[#F4F4F5] hover:text-[#FF4800] transition-colors whitespace-nowrap"
+          >
+            VIEW ALL ON GITHUB ↗
+          </a>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {PERSONAL_PROJECTS.map((item, idx) => (
+            <a
+              key={item.id}
+              href={item.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              data-reveal
+              data-cursor-project="GITHUB"
+              className="group bg-[#121215] border border-[#27272A] hover:border-[#FF4800] transition-colors p-6 flex flex-col justify-between"
+            >
+              <div>
+                <div className="flex items-center justify-between text-[11px] font-mono text-[#71717A] pb-3 border-b border-[#27272A]">
+                  <span>{String(idx + 1).padStart(2, '0')} // INDEPENDENT</span>
+                  <span className="text-[#FF4800] uppercase">{item.category}</span>
+                </div>
+
+                <h4 className="font-serif text-2xl text-[#F4F4F5] group-hover:text-[#FF4800] transition-colors mt-4">
+                  {item.title}
+                </h4>
+
+                <p className="font-sans text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mt-2">
+                  {item.summary}
+                </p>
+              </div>
+
+              <div className="mt-6 pt-4 border-t border-[#27272A]/80 flex items-center justify-between gap-3">
+                <div className="flex flex-wrap gap-1.5">
+                  {item.stack.slice(0, 3).map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2 py-0.5 bg-[#18181D] text-[#D4D4D8] border border-[#27272A] text-[10px] font-mono"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <span className="text-xs font-mono text-[#F4F4F5] group-hover:text-[#FF4800] group-hover:translate-x-0.5 transition-all shrink-0">
+                  REPO ↗
+                </span>
+              </div>
+            </a>
           ))}
         </div>
       </div>

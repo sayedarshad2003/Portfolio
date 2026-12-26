@@ -27,3 +27,12 @@ export interface EducationItem {
   institution: string;
   year: string;
 }
+
+export interface PersonalProject {
+  id: string;
+  title: string;
+  category: string;
+  summary: string;
+  stack: string[];
+  githubUrl: string;
+}

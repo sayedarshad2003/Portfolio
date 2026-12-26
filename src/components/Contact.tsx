@@ -1,10 +1,14 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export const Contact: React.FC = () => {
   const [KolkataTime, setKolkataTime] = useState<string>('');
   const emailRef = useRef<HTMLAnchorElement>(null);
+  const emailMaskRef = useRef<HTMLSpanElement>(null);
   const magneticButtonRef = useRef<HTMLAnchorElement>(null);
 
   useEffect(() => {
@@ -29,42 +33,62 @@ export const Contact: React.FC = () => {
     updateTime();
     const interval = setInterval(updateTime, 1000);
 
-    // Magnetic effect on main email CTA
+    // Magnetic effect on main email CTA & masked email reveal
     const button = magneticButtonRef.current;
-    if (button) {
-      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!prefersReducedMotion) {
-        const setX = gsap.quickTo(button, 'x', { duration: 0.3, ease: 'power2.out' });
-        const setY = gsap.quickTo(button, 'y', { duration: 0.3, ease: 'power2.out' });
+    const emailMask = emailMaskRef.current;
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        const onMouseMove = (e: MouseEvent) => {
-          const rect = button.getBoundingClientRect();
-          const centerX = rect.left + rect.width / 2;
-          const centerY = rect.top + rect.height / 2;
-          const deltaX = (e.clientX - centerX) * 0.3;
-          const deltaY = (e.clientY - centerY) * 0.3;
-          setX(deltaX);
-          setY(deltaY);
-        };
+    let emailTween: gsap.core.Tween | null = null;
+    if (emailMask && !prefersReducedMotion) {
+      emailTween = gsap.fromTo(
+        emailMask,
+        { y: '105%' },
+        {
+          y: '0%',
+          duration: 0.9,
+          ease: 'power4.out',
+          scrollTrigger: {
+            trigger: emailRef.current,
+            start: 'top 86%',
+            once: true,
+          },
+        }
+      );
+    }
 
-        const onMouseLeave = () => {
-          setX(0);
-          setY(0);
-        };
+    if (button && !prefersReducedMotion) {
+      const setX = gsap.quickTo(button, 'x', { duration: 0.3, ease: 'power2.out' });
+      const setY = gsap.quickTo(button, 'y', { duration: 0.3, ease: 'power2.out' });
 
-        button.addEventListener('mousemove', onMouseMove);
-        button.addEventListener('mouseleave', onMouseLeave);
+      const onMouseMove = (e: MouseEvent) => {
+        const rect = button.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const deltaX = (e.clientX - centerX) * 0.3;
+        const deltaY = (e.clientY - centerY) * 0.3;
+        setX(deltaX);
+        setY(deltaY);
+      };
 
-        return () => {
-          clearInterval(interval);
-          button.removeEventListener('mousemove', onMouseMove);
-          button.removeEventListener('mouseleave', onMouseLeave);
-        };
-      }
+      const onMouseLeave = () => {
+        setX(0);
+        setY(0);
+      };
+
+      button.addEventListener('mousemove', onMouseMove);
+      button.addEventListener('mouseleave', onMouseLeave);
+
+      return () => {
+        clearInterval(interval);
+        emailTween?.kill();
+        button.removeEventListener('mousemove', onMouseMove);
+        button.removeEventListener('mouseleave', onMouseLeave);
+      };
     }
 
     return () => {
       clearInterval(interval);
+      emailTween?.kill();
     };
   }, []);
 
@@ -90,9 +114,11 @@ export const Contact: React.FC = () => {
             ref={emailRef}
             href={`mailto:${PERSONAL_INFO.email}`}
             data-cursor-interactive="true"
-            className="group block font-serif tracking-tight text-[#F4F4F5] hover:text-[#FF4800] transition-colors leading-none text-[8vw] sm:text-[6.5vw] lg:text-[5vw] break-all sm:break-normal select-none"
+            className="group block font-serif tracking-tight text-[#F4F4F5] hover:text-[#FF4800] transition-colors leading-none text-[8vw] sm:text-[6.5vw] lg:text-[5vw] break-all sm:break-normal select-none line-mask"
           >
-            <span className="hover-draw-line">{PERSONAL_INFO.email}</span>
+            <span ref={emailMaskRef} className="hover-draw-line block">
+              {PERSONAL_INFO.email}
+            </span>
           </a>
 
           <div className="mt-8 flex flex-wrap items-center gap-6">
@@ -117,13 +143,13 @@ export const Contact: React.FC = () => {
 
         {/* Network & Social Channels */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 py-12 border-b border-[#27272A]/70 text-xs font-mono">
-          <div>
+          <div data-reveal>
             <span className="text-[#71717A] uppercase block mb-2">Location & Presence</span>
             <div className="text-[#F4F4F5] font-semibold">{PERSONAL_INFO.location}</div>
             <div className="text-[#71717A] mt-1">Origin: {PERSONAL_INFO.origin}</div>
           </div>
 
-          <div>
+          <div data-reveal>
             <span className="text-[#71717A] uppercase block mb-2">Online Profiles</span>
             <div className="space-y-1.5">
               <div>
@@ -149,7 +175,7 @@ export const Contact: React.FC = () => {
             </div>
           </div>
 
-          <div>
+          <div data-reveal>
             <span className="text-[#71717A] uppercase block mb-2">Ahmedabad Station Time</span>
             <div className="flex items-center gap-2 text-[#F4F4F5] text-sm tabular-nums font-semibold">
               <span className="w-2 h-2 rounded-full bg-[#FF4800] animate-pulse" />

@@ -70,7 +70,7 @@ export const SkillsMarquee: React.FC = () => {
           <div>SCROLL VELOCITY SYNCHRONIZED</div>
         </div>
 
-        <div className="mt-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div data-reveal className="mt-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
           <div>
             <h2 className="font-serif text-4xl sm:text-6xl text-[#F4F4F5] tracking-tight">
               Technical Core
@@ -127,6 +127,7 @@ export const SkillsMarquee: React.FC = () => {
           {TECHNICAL_SKILLS.map((group, idx) => (
             <div
               key={idx}
+              data-reveal
               className="p-6 bg-[#121215] border border-[#27272A] hover:border-[#3F3F46] transition-colors"
             >
               <div className="flex items-center justify-between pb-4 border-b border-[#27272A]">

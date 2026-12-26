@@ -25,7 +25,7 @@ export const ProjectIllustration: React.FC<IllustrationProps> = ({ id, className
 
           {/* Top terminal bar */}
           <rect x="90" y="80" width="400" height="32" rx="4" fill="#18181C" />
-          <circle cx="106" cy="96" r="4" fill="#FF4800" />
+          <circle cx="106" cy="96" r="4" fill="#FF4800" className="svg-pulse-soft" />
           <text x="120" y="100" fill="#E4E4E7" fontSize="11" fontFamily="var(--font-mono)" letterSpacing="0.05em">CRYSTAL_POS // TERMINAL_01 [OMN_OMR / VAT_05%]</text>
           <text x="440" y="100" fill="#71717A" fontSize="10" fontFamily="var(--font-mono)">ONLINE</text>
 
@@ -62,8 +62,8 @@ export const ProjectIllustration: React.FC<IllustrationProps> = ({ id, className
 
           {/* Barcode scanner beam */}
           <rect x="90" y="340" width="400" height="15" rx="2" fill="#18181D" />
-          <line x1="100" y1="347" x2="480" y2="347" stroke="#FF4800" strokeWidth="1.5" strokeOpacity="0.8" />
-          <line x1="190" y1="347" x2="260" y2="347" stroke="#FFFFFF" strokeWidth="2" />
+          <line x1="100" y1="347" x2="480" y2="347" stroke="#FF4800" strokeWidth="1.5" strokeOpacity="0.8" className="svg-pulse-soft" />
+          <line x1="190" y1="347" x2="260" y2="347" stroke="#FFFFFF" strokeWidth="2" className="svg-pulse-soft" />
 
           {/* Thermal Receipt Stand (Right Side) */}
           <rect x="545" y="90" width="195" height="310" rx="8" fill="#161619" stroke="#27272A" strokeWidth="1.5" />
@@ -115,12 +115,12 @@ export const ProjectIllustration: React.FC<IllustrationProps> = ({ id, className
         <svg viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg" className={className}>
           <rect width="800" height="500" fill="#0B0B0E" />
           {/* SignalR broadcast waves */}
-          <circle cx="400" cy="220" r="140" stroke="#222228" strokeWidth="1" strokeDasharray="4 4" />
-          <circle cx="400" cy="220" r="220" stroke="#1A1A22" strokeWidth="1" strokeDasharray="6 6" />
+          <circle cx="400" cy="220" r="140" stroke="#222228" strokeWidth="1" strokeDasharray="4 4" className="svg-pulse-soft" />
+          <circle cx="400" cy="220" r="220" stroke="#1A1A22" strokeWidth="1" strokeDasharray="6 6" className="svg-pulse-soft" />
 
           {/* Header Panel */}
           <rect x="50" y="40" width="700" height="48" rx="6" fill="#131317" stroke="#27272A" strokeWidth="1" />
-          <circle cx="75" cy="64" r="5" fill="#FF4800" />
+          <circle cx="75" cy="64" r="5" fill="#FF4800" className="svg-pulse-soft" />
           <text x="92" y="68" fill="#F4F4F5" fontSize="12" fontFamily="var(--font-mono)" fontWeight="600">SIGNALR_HUB // LIVE OCCUPANCY STREAM</text>
           <text x="540" y="68" fill="#71717A" fontSize="11" fontFamily="var(--font-mono)">WEBSOCKETS: CONNECTED (18ms)</text>
 
@@ -445,7 +445,7 @@ export const ProjectIllustration: React.FC<IllustrationProps> = ({ id, className
           <text x="115" y="405" fill="#71717A" fontSize="8" fontFamily="var(--font-mono)">WEBSOCKET DUPLEX ACTIVE</text>
 
           {/* Arrow dispatch indicator */}
-          <path d="M315 270 L345 270" stroke="#FF4800" strokeWidth="2" strokeDasharray="3 3" />
+          <path d="M315 270 L345 270" stroke="#FF4800" strokeWidth="2" strokeDasharray="4 4" className="svg-dash-flow" />
           <polygon points="345,266 355,270 345,274" fill="#FF4800" />
 
           {/* Right: Kitchen Display System (KDS) */}

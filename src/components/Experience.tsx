@@ -1,9 +1,59 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { EXPERIENCE, EDUCATION } from '../data/portfolioData';
 
+gsap.registerPlugin(ScrollTrigger);
+
 export const Experience: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
+  const railRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReducedMotion) return;
+
+    const ctx = gsap.context(() => {
+      if (railRef.current) {
+        gsap.fromTo(
+          railRef.current,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: railRef.current.parentElement,
+              start: 'top 78%',
+              end: 'bottom 65%',
+              scrub: 0.35,
+            },
+          }
+        );
+      }
+
+      gsap.fromTo(
+        '.exp-bullet',
+        { opacity: 0, x: -16 },
+        {
+          opacity: 1,
+          x: 0,
+          duration: 0.55,
+          stagger: 0.06,
+          ease: 'power2.out',
+          scrollTrigger: {
+            trigger: '.exp-bullet-list',
+            start: 'top 82%',
+            once: true,
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section id="experience" className="relative bg-[#0B0B0C] border-b border-[#27272A]/70 py-24">
+    <section ref={sectionRef} id="experience" className="relative bg-[#0B0B0C] border-b border-[#27272A]/70 py-24">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         {/* Section Header */}
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#27272A]/50 text-xs font-mono text-[#71717A]">
@@ -34,8 +84,10 @@ export const Experience: React.FC = () => {
                 data-reveal
                 className="bg-[#121215] border border-[#27272A] p-6 sm:p-10 relative group hover:border-[#3F3F46] transition-colors"
               >
-                {/* Accent marker */}
-                <div className="absolute top-0 left-0 w-1 h-full bg-[#FF4800]" />
+                {/* Accent marker (scroll-drawn timeline rail) */}
+                <div className="absolute top-0 left-0 w-1 h-full bg-[#27272A]/50">
+                  <div ref={railRef} className="w-full h-full bg-[#FF4800] origin-top" />
+                </div>
 
                 <div className="flex flex-wrap items-start justify-between gap-4 pb-6 border-b border-[#27272A]">
                   <div>
@@ -58,9 +110,9 @@ export const Experience: React.FC = () => {
                 </div>
 
                 {/* Resume Achievements */}
-                <div className="mt-8 space-y-4 font-sans text-xs sm:text-sm text-[#D4D4D8]">
+                <div className="exp-bullet-list mt-8 space-y-4 font-sans text-xs sm:text-sm text-[#D4D4D8]">
                   {exp.highlights.map((bullet, bIdx) => (
-                    <div key={bIdx} className="flex items-start gap-3">
+                    <div key={bIdx} className="exp-bullet flex items-start gap-3">
                       <span className="text-[#FF4800] font-mono text-xs mt-1 shrink-0">▪</span>
                       <p className="leading-relaxed text-[#A1A1AA] group-hover:text-[#D4D4D8] transition-colors">
                         {bullet}
