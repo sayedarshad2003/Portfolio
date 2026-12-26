@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PERSONAL_INFO } from '../data/portfolioData';
+import { Crosshairs } from './Effects';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -133,6 +134,8 @@ export const Hero: React.FC<HeroProps> = ({ readyToAnimate }) => {
       ref={containerRef}
       className="relative min-h-screen pt-32 sm:pt-36 pb-20 flex flex-col justify-between border-b border-[#27272A]/70 overflow-hidden"
     >
+      <Crosshairs />
+
       {/* Background subtle architectural hairline coordinate grid */}
       <div
         className="absolute inset-0 pointer-events-none opacity-20"

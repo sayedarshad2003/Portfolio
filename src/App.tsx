@@ -18,6 +18,7 @@ import { Contact } from './components/Contact';
 import { CaseStudyModal } from './components/CaseStudyModal';
 import { Preloader } from './components/Preloader';
 import { CustomCursor } from './components/CustomCursor';
+import { Interlude, PixelDissolve, useFx } from './components/Effects';
 import { Project } from './types';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -25,6 +26,8 @@ gsap.registerPlugin(ScrollTrigger);
 export default function App() {
   const [preloaderDone, setPreloaderDone] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+
+  useFx();
 
   useEffect(() => {
     // Check prefers-reduced-motion
@@ -106,6 +109,8 @@ export default function App() {
         <Preloader onComplete={() => setPreloaderDone(true)} />
       )}
 
+      {preloaderDone && <PixelDissolve />}
+
       {/* Bespoke Easing Cursor */}
       <CustomCursor />
 
@@ -117,8 +122,9 @@ export default function App() {
         <ArshadGarden />
         <Hero readyToAnimate={preloaderDone} />
         <SelectedWork onSelectProject={(project) => setSelectedProject(project)} />
-        <Experience />
-        <SkillsMarquee />
+        <Interlude />
+        <div data-fx="push"><Experience /></div>
+        <div data-fx="box"><SkillsMarquee /></div>
         <About />
       </main>
 

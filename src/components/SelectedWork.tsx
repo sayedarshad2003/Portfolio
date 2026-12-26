@@ -1,374 +1,91 @@
-import React, { useEffect, useRef, useState } from 'react';
-import gsap from 'gsap';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PROJECTS, PERSONAL_PROJECTS } from '../data/portfolioData';
 import { Project } from '../types';
+import { InfiniteLibrary } from './InfiniteLibrary';
 import { ProjectIllustration } from './ProjectIllustrations';
-
-gsap.registerPlugin(ScrollTrigger);
 
 interface SelectedWorkProps {
   onSelectProject: (project: Project) => void;
 }
 
+const ALL = [
+  ...PROJECTS.map((p) => ({ id: p.id, title: p.title, category: p.category, work: p, repo: undefined })),
+  ...PERSONAL_PROJECTS.map((p) => ({ id: p.id, title: p.title, category: p.category, work: undefined, repo: p }))
+];
+
+const FILTERS = [
+  { key: 'all', label: 'All', items: ALL },
+  { key: 'work', label: 'Commercial', items: ALL.filter((p) => p.work) },
+  { key: 'repo', label: 'Personal & open source', items: ALL.filter((p) => p.repo) }
+];
+
 export const SelectedWork: React.FC<SelectedWorkProps> = ({ onSelectProject }) => {
-  const sectionRef = useRef<HTMLElement>(null);
-  const horizontalTrackRef = useRef<HTMLDivElement>(null);
-  const horizontalWrapperRef = useRef<HTMLDivElement>(null);
-  const floatingPreviewRef = useRef<HTMLDivElement>(null);
-  const [hoveredProject, setHoveredProject] = useState<Project | null>(null);
+  const [filter, setFilter] = useState(FILTERS[0]);
+  const [active, setActive] = useState(0);
+  const library = useRef<{ pick: (index: number) => void }>(null);
+  const items = useMemo(() => filter.items, [filter]);
+  const item = items[active] ?? items[0];
+  const { work, repo } = item;
 
-  const leadProject = PROJECTS[0]; // Crystal POS & MetFlora
-  const otherProjects = PROJECTS.slice(1);
-
-  useEffect(() => {
-    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReducedMotion) return;
-
-    // Horizontal Scroll with ScrollTrigger on desktop
-    const ctx = gsap.context(() => {
-      const track = horizontalTrackRef.current;
-      const wrapper = horizontalWrapperRef.current;
-      if (!track || !wrapper) return;
-
-      // Only enable pin on screens > 1024px
-      const mm = gsap.matchMedia();
-      mm.add('(min-width: 1024px)', () => {
-        const totalScroll = track.scrollWidth - wrapper.clientWidth;
-
-        if (totalScroll > 0) {
-          gsap.to(track, {
-            x: -totalScroll,
-            ease: 'none',
-            scrollTrigger: {
-              trigger: wrapper,
-              pin: true,
-              scrub: 1,
-              start: 'top top',
-              end: () => `+=${totalScroll * 1.2}`,
-              invalidateOnRefresh: true
-            }
-          });
-        }
-      });
-    }, sectionRef);
-
-    // Floating preview mouse tracker with GSAP quickTo
-    const preview = floatingPreviewRef.current;
-    if (preview) {
-      const setX = gsap.quickTo(preview, 'x', { duration: 0.35, ease: 'power3.out' });
-      const setY = gsap.quickTo(preview, 'y', { duration: 0.35, ease: 'power3.out' });
-
-      const onMouseMove = (e: MouseEvent) => {
-        setX(e.clientX + 24);
-        setY(e.clientY - 120);
-      };
-
-      window.addEventListener('mousemove', onMouseMove, { passive: true });
-      return () => {
-        window.removeEventListener('mousemove', onMouseMove);
-        ctx.revert();
-      };
-    }
-
-    return () => {
-      ctx.revert();
-    };
-  }, []);
+  useEffect(() => { ScrollTrigger.refresh(); }, [filter]);
 
   return (
-    <section id="work" ref={sectionRef} className="relative bg-[#0B0B0C] border-b border-[#27272A]/70">
-      {/* Floating Hover Preview Box (Desktop) */}
-      <div
-        ref={floatingPreviewRef}
-        className={`pointer-events-none fixed top-0 left-0 z-40 hidden lg:block w-72 h-48 bg-[#141417] border border-[#3F3F46] shadow-2xl overflow-hidden transition-opacity duration-300 ${
-          hoveredProject ? 'opacity-100' : 'opacity-0'
-        }`}
-        style={{ willChange: 'transform' }}
-      >
-        {hoveredProject && (
-          <div className="w-full h-full relative">
-            <ProjectIllustration id={hoveredProject.id} className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex items-end p-3">
-              <span className="text-[11px] font-mono text-[#F4F4F5] uppercase">
-                {hoveredProject.title}
-              </span>
-            </div>
-          </div>
-        )}
-      </div>
-
-      {/* Section Header */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 pt-24 pb-12">
-        <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#27272A]/50 text-xs font-mono text-[#71717A]">
-          <div className="flex items-center gap-3">
-            <span className="text-[#FF4800]">02</span>
-            <span>PRODUCTION DELIVERABLES</span>
-          </div>
-          <div>ENTERPRISE SYSTEMS ARCHITECTURE</div>
-        </div>
-
-        <div className="mt-8 flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div>
-            <h2 className="font-serif text-4xl sm:text-6xl md:text-7xl text-[#F4F4F5] tracking-tight">
-              Selected Work
-            </h2>
-            <p className="font-sans text-sm sm:text-base text-[#A1A1AA] mt-3 max-w-xl">
-              Systems designed, optimized, and deployed in production. Lead case study featuring
-              the Crystal POS & MetFlora multi-tenant enterprise retail platform.
-            </p>
-          </div>
-          <div className="text-xs font-mono text-[#71717A]">
-            <span>TOTAL MODULES: 06</span>
-            <span className="mx-2">·</span>
-            <span>CLICK TO EXPAND SPEC</span>
-          </div>
-        </div>
-      </div>
-
-      {/* LEAD CASE STUDY: Crystal POS & MetFlora */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 pb-20">
-        <div
-          onClick={() => onSelectProject(leadProject)}
-          data-cursor-project="INSPECT"
-          className="group cursor-pointer bg-[#121215] border border-[#27272A] hover:border-[#FF4800] transition-colors p-6 sm:p-10 lg:p-12 relative"
-        >
-          {/* Subtle Top Flag */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#27272A]/70 text-xs font-mono">
-            <div className="flex items-center gap-2 text-[#FF4800]">
-              <span className="w-2 h-2 bg-[#FF4800]" />
-              <span className="tracking-wider">LEAD CASE STUDY // FLAGSHIP DEPLOYMENT</span>
-            </div>
-            <div className="text-[#71717A]">
-              <span>OMANI MARKET</span>
-              <span className="mx-2">·</span>
-              <span>2023 – PRESENT</span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 mt-8 items-center">
-            {/* Left Content Column */}
-            <div className="lg:col-span-6 space-y-6">
-              <div>
-                <span className="text-xs font-mono text-[#A1A1AA] tracking-widest uppercase">
-                  {leadProject.category}
-                </span>
-                <h3 className="font-serif text-3xl sm:text-5xl text-[#F4F4F5] mt-1 group-hover:text-[#FF4800] transition-colors leading-tight">
-                  {leadProject.title}
-                </h3>
-                <p className="font-sans text-sm sm:text-base text-[#A1A1AA] mt-2">
-                  {leadProject.subtitle}
-                </p>
-              </div>
-
-              {/* Problem & Role facts */}
-              <div className="space-y-4 pt-4 border-t border-[#27272A]/60 font-sans text-xs sm:text-sm text-[#D4D4D8]">
-                <div>
-                  <span className="font-mono text-[11px] text-[#FF4800] uppercase block mb-1">
-                    Problem & Context
-                  </span>
-                  <p className="leading-relaxed text-[#A1A1AA]">
-                    {leadProject.problem}
-                  </p>
-                </div>
-                <div>
-                  <span className="font-mono text-[11px] text-[#FF4800] uppercase block mb-1">
-                    My Architectural Role
-                  </span>
-                  <p className="leading-relaxed text-[#A1A1AA]">
-                    {leadProject.role}: Designed full-stack schemas, Paymob payment integrations,
-                    automated ClosedXML / iTextSharp VAT registers, and optimized T-SQL stored procedures.
-                  </p>
-                </div>
-              </div>
-
-              {/* Stack items */}
-              <div className="pt-2">
-                <span className="font-mono text-[11px] text-[#71717A] uppercase block mb-2">
-                  Engineered With
-                </span>
-                <div className="flex flex-wrap gap-2">
-                  {leadProject.stack.map((item) => (
-                    <span
-                      key={item}
-                      className="px-2.5 py-1 bg-[#18181D] text-[#D4D4D8] border border-[#27272A] text-xs font-mono"
-                    >
-                      {item}
-                    </span>
-                  ))}
-                </div>
-              </div>
-
-              {/* Action */}
-              <div className="pt-4 flex items-center gap-3 text-xs font-mono text-[#F4F4F5] group-hover:text-[#FF4800] transition-colors">
-                <span className="uppercase tracking-wider font-semibold">VIEW FULL SYSTEM SPECIFICATION</span>
-                <span className="group-hover:translate-x-1.5 transition-transform">→</span>
-              </div>
-            </div>
-
-            {/* Right Graphic Column: Vector Interactive Schematic */}
-            <div className="lg:col-span-6">
-              <div className="relative aspect-[16/10] bg-[#0A0A0C] border border-[#27272A] overflow-hidden group-hover:border-[#3F3F46] transition-colors">
-                <ProjectIllustration id="crystal-pos" className="w-full h-full object-contain" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* PINNED HORIZONTAL SCROLL CONTAINER FOR REMAINING 5 PROJECTS */}
-      <div
-        ref={horizontalWrapperRef}
-        className="w-full overflow-hidden bg-[#0D0D10] py-16 border-t border-[#27272A]"
-      >
-        <div className="max-w-7xl mx-auto px-6 sm:px-8 mb-8 flex justify-between items-end">
-          <div>
-            <div className="text-xs font-mono text-[#FF4800] uppercase tracking-wider mb-1">
-              Multi-Module Systems
-            </div>
-            <h3 className="font-serif text-2xl sm:text-4xl text-[#F4F4F5]">
-              Real-Time, LIMS & Accounting Work
-            </h3>
-          </div>
-          <div className="hidden lg:block text-xs font-mono text-[#71717A]">
-            SCROLL DOWN TO TRAVERSE PROJECTS →
+    <section id="work" className="relative bg-[#0B0B0C] border-b border-[#27272A]/70 py-20">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 pb-6 border-b border-[#27272A]">
+          <h2 className="font-serif text-4xl sm:text-6xl text-[#F4F4F5] tracking-tight">Selected Work</h2>
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter projects">
+            {FILTERS.map((f) => (
+              <button key={f.key} type="button" aria-pressed={f === filter}
+                onClick={() => { setFilter(f); setActive(0); }}
+                className={`px-4 py-2 text-xs font-mono border ${f === filter ? 'bg-[#FF4800] border-[#FF4800] text-black' : 'border-[#27272A] text-[#A1A1AA] hover:border-[#FF4800]'}`}>
+                {f.label} ({f.items.length})
+              </button>
+            ))}
           </div>
         </div>
 
-        {/* Horizontal Track */}
-        <div
-          ref={horizontalTrackRef}
-          className="flex gap-6 sm:gap-8 px-6 sm:px-8 lg:w-max overflow-x-auto lg:overflow-x-visible pb-4 lg:pb-0"
-        >
-          {otherProjects.map((project, index) => (
-            <div
-              key={project.id}
-              onClick={() => onSelectProject(project)}
-              onMouseEnter={() => setHoveredProject(project)}
-              onMouseLeave={() => setHoveredProject(null)}
-              data-cursor-project="VIEW"
-              className="flex-shrink-0 w-[85vw] sm:w-[500px] lg:w-[540px] bg-[#121215] border border-[#27272A] hover:border-[#FF4800] transition-all p-6 sm:p-8 flex flex-col justify-between cursor-pointer group"
-            >
-              <div>
-                <div className="flex items-center justify-between text-xs font-mono text-[#71717A] pb-4 border-b border-[#27272A]">
-                  <span>0{index + 2} // {project.year}</span>
-                  <span className="text-[#FF4800] uppercase">{project.category}</span>
-                </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 mt-6">
+          <div className="lg:col-span-7 min-w-0">
+            <InfiniteLibrary key={filter.key} ref={library} items={items} active={active} onActive={setActive} />
+          </div>
 
-                <div className="mt-5">
-                  <h4 className="font-serif text-2xl sm:text-3xl text-[#F4F4F5] group-hover:text-[#FF4800] transition-colors">
-                    {project.title}
-                  </h4>
-                  <p className="font-sans text-xs sm:text-sm text-[#A1A1AA] mt-1 line-clamp-2">
-                    {project.subtitle}
-                  </p>
-                </div>
-
-                {/* SVG Blueprint Preview inside Card */}
-                <div className="mt-6 aspect-[16/9] w-full bg-[#09090B] border border-[#27272A]/70 overflow-hidden">
-                  <ProjectIllustration id={project.id} className="w-full h-full object-contain" />
-                </div>
-
-                {/* Key Metric highlight from resume */}
-                <div className="mt-6 p-3 bg-[#16161A] border-l-2 border-[#FF4800] text-xs font-mono text-[#D4D4D8]">
-                  <span className="text-[#71717A] block text-[10px] uppercase mb-0.5">Key Metric</span>
-                  {project.metrics[0]}
-                </div>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-[#27272A] flex items-center justify-between text-xs font-mono">
-                <div className="flex flex-wrap gap-1.5 max-w-[70%]">
-                  {project.stack.slice(0, 3).map((s) => (
-                    <span key={s} className="px-2 py-0.5 bg-[#1A1A1F] text-[#A1A1AA] text-[10px]">
-                      {s}
-                    </span>
-                  ))}
-                  {project.stack.length > 3 && (
-                    <span className="text-[#71717A] text-[10px] py-0.5">+{project.stack.length - 3}</span>
-                  )}
-                </div>
-
-                <span className="text-[#F4F4F5] group-hover:text-[#FF4800] group-hover:translate-x-1 transition-all flex items-center gap-1">
-                  SPEC →
-                </span>
-              </div>
+          <article key={item.id} className="book-note lg:col-span-5 bg-[#121215] border border-[#27272A] p-6 flex flex-col gap-4 lg:h-[564px] lg:overflow-y-auto" data-lenis-prevent>
+            {work && <ProjectIllustration id={work.id} className="w-full h-44 shrink-0 object-contain" />}
+            <div>
+              <p className="text-xs font-mono text-[#FF4800]">{work ? `${work.category}, ${work.year}` : item.category}</p>
+              <h3 className="font-serif text-3xl sm:text-4xl text-[#F4F4F5] leading-tight mt-1">{item.title}</h3>
+              {work && <p className="text-sm text-[#D4D4D8] mt-1">{work.subtitle}</p>}
             </div>
+            <p className="text-sm text-[#A1A1AA] leading-relaxed">{work ? work.problem : repo!.summary}</p>
+            <ul className="flex flex-wrap gap-1.5">
+              {(work ?? repo!).stack.map((t) => (
+                <li key={t} className="px-2 py-0.5 border border-[#27272A] text-[11px] font-mono text-[#D4D4D8]">{t}</li>
+              ))}
+            </ul>
+            {work ? (
+              <button type="button" onClick={() => onSelectProject(work)} data-cursor-interactive="true"
+                className="mt-auto shrink-0 py-3 bg-[#F4F4F5] text-black text-sm font-semibold hover:bg-[#FF4800]">View case study</button>
+            ) : (
+              <a href={repo!.githubUrl} target="_blank" rel="noreferrer" data-cursor-interactive="true"
+                className="mt-auto shrink-0 py-3 text-center bg-[#F4F4F5] text-black text-sm font-semibold hover:bg-[#FF4800]">Open on GitHub</a>
+            )}
+          </article>
+        </div>
+
+        <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-px mt-8 bg-[#27272A] border border-[#27272A]">
+          {items.map((p, i) => (
+            <li key={p.id} className="bg-[#0B0B0C]">
+              <button type="button" onClick={() => library.current?.pick(i)} aria-current={i === active}
+                className={`w-full h-full px-3 py-3 text-left text-xs font-mono ${i === active ? 'text-[#FF4800]' : 'text-[#A1A1AA] hover:text-[#F4F4F5]'}`}>
+                {p.title}
+              </button>
+            </li>
           ))}
-        </div>
-      </div>
-
-      {/* PERSONAL & INDEPENDENT OPEN-SOURCE PROJECTS */}
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 py-20 border-t border-[#27272A]">
-        <div data-reveal className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
-          <div>
-            <div className="flex items-center gap-2 text-xs font-mono text-[#FF4800] uppercase tracking-wider mb-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#FF4800]" />
-              <span>INDEPENDENT BUILDS // GITHUB</span>
-            </div>
-            <h3 className="font-serif text-3xl sm:text-5xl text-[#F4F4F5] tracking-tight">
-              Personal &amp; Open-Source Projects
-            </h3>
-            <p className="font-sans text-sm sm:text-base text-[#A1A1AA] mt-2 max-w-2xl">
-              Independent experiments in computer vision, cross-device continuity, local AI,
-              and interactive web apps — separate from commercial office deliverables.
-            </p>
-          </div>
-          <a
-            href="https://github.com/sayedarshad2003"
-            target="_blank"
-            rel="noreferrer"
-            data-cursor-interactive="true"
-            className="text-xs font-mono uppercase tracking-wider text-[#F4F4F5] hover:text-[#FF4800] transition-colors whitespace-nowrap"
-          >
-            VIEW ALL ON GITHUB ↗
-          </a>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {PERSONAL_PROJECTS.map((item, idx) => (
-            <a
-              key={item.id}
-              href={item.githubUrl}
-              target="_blank"
-              rel="noreferrer"
-              data-reveal
-              data-cursor-project="GITHUB"
-              className="group bg-[#121215] border border-[#27272A] hover:border-[#FF4800] transition-colors p-6 flex flex-col justify-between"
-            >
-              <div>
-                <div className="flex items-center justify-between text-[11px] font-mono text-[#71717A] pb-3 border-b border-[#27272A]">
-                  <span>{String(idx + 1).padStart(2, '0')} // INDEPENDENT</span>
-                  <span className="text-[#FF4800] uppercase">{item.category}</span>
-                </div>
-
-                <h4 className="font-serif text-2xl text-[#F4F4F5] group-hover:text-[#FF4800] transition-colors mt-4">
-                  {item.title}
-                </h4>
-
-                <p className="font-sans text-xs sm:text-sm text-[#A1A1AA] leading-relaxed mt-2">
-                  {item.summary}
-                </p>
-              </div>
-
-              <div className="mt-6 pt-4 border-t border-[#27272A]/80 flex items-center justify-between gap-3">
-                <div className="flex flex-wrap gap-1.5">
-                  {item.stack.slice(0, 3).map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2 py-0.5 bg-[#18181D] text-[#D4D4D8] border border-[#27272A] text-[10px] font-mono"
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <span className="text-xs font-mono text-[#F4F4F5] group-hover:text-[#FF4800] group-hover:translate-x-0.5 transition-all shrink-0">
-                  REPO ↗
-                </span>
-              </div>
-            </a>
-          ))}
-        </div>
+        </ul>
+        <a href="https://github.com/sayedarshad2003" target="_blank" rel="noreferrer" data-cursor-interactive="true"
+          className="inline-block mt-4 text-xs font-mono text-[#F4F4F5] hover:text-[#FF4800]">View all on GitHub</a>
       </div>
     </section>
   );

@@ -129,3 +129,6 @@ html.lenis, html.lenis body {
   }
 }
 
+
+.book-note { animation: bookNote 0.45s ease-out; }
+@keyframes bookNote { from { opacity: 0; transform: translateY(12px); } }

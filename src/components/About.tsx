@@ -17,12 +17,12 @@ export const About: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mt-12 items-start">
           {/* Col 1-5: Personal Snapshot & Direct Stance */}
           <div data-reveal className="lg:col-span-5 space-y-6">
-            <h2 className="font-serif text-4xl sm:text-6xl text-[#F4F4F5] tracking-tight leading-none">
+            <h2 data-fx="smash" className="font-serif text-4xl sm:text-6xl text-[#F4F4F5] tracking-tight leading-none">
               Systems first.<br />
               <span className="italic text-[#A1A1AA]">Clean data second.</span>
             </h2>
 
-            <div className="p-6 bg-[#121215] border border-[#27272A] space-y-4 text-xs font-mono">
+            <div data-fx="cutout" className="p-6 bg-[#121215] border border-[#27272A] space-y-4 text-xs font-mono">
               <div className="flex justify-between pb-3 border-b border-[#27272A] text-[#A1A1AA]">
                 <span>LOCATION</span>
                 <span className="text-[#F4F4F5]">{PERSONAL_INFO.location}</span>
