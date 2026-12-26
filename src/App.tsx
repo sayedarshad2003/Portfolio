@@ -8,6 +8,7 @@ import Lenis from 'lenis';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Navbar } from './components/Navbar';
+import { ArshadGarden } from './components/ArshadGarden';
 import { Hero } from './components/Hero';
 import { SelectedWork } from './components/SelectedWork';
 import { Experience } from './components/Experience';
@@ -50,7 +51,28 @@ export default function App() {
     gsap.ticker.add(updateLenis);
     gsap.ticker.lagSmoothing(0);
 
+    // Scroll-driven reveal & settle for [data-reveal] elements across sections
+    const revealCtx = gsap.context(() => {
+      gsap.set('[data-reveal]', { y: 28, opacity: 0 });
+      ScrollTrigger.batch('[data-reveal]', {
+        start: 'top 86%',
+        once: true,
+        onEnter: (batch) =>
+          gsap.to(batch, {
+            y: 0,
+            opacity: 1,
+            duration: 0.75,
+            stagger: 0.08,
+            ease: 'power3.out',
+            overwrite: true
+          })
+      });
+    });
+
+    ScrollTrigger.refresh();
+
     return () => {
+      revealCtx.revert();
       lenis.destroy();
       gsap.ticker.remove(updateLenis);
       ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
@@ -72,6 +94,7 @@ export default function App() {
 
       {/* Main Content Flow */}
       <main id="main-content">
+        <ArshadGarden />
         <Hero readyToAnimate={preloaderDone} />
         <SelectedWork onSelectProject={(project) => setSelectedProject(project)} />
         <Experience />

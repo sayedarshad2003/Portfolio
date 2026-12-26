@@ -16,7 +16,7 @@ export const Experience: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mt-12">
           {/* Left Title Column */}
-          <div className="lg:col-span-4">
+          <div data-reveal className="lg:col-span-4">
             <h2 className="font-serif text-4xl sm:text-6xl text-[#F4F4F5] tracking-tight leading-none sticky top-28">
               Work &<br />
               <span className="italic text-[#A1A1AA]">Education</span>
@@ -31,6 +31,7 @@ export const Experience: React.FC = () => {
             {EXPERIENCE.map((exp, idx) => (
               <div
                 key={idx}
+                data-reveal
                 className="bg-[#121215] border border-[#27272A] p-6 sm:p-10 relative group hover:border-[#3F3F46] transition-colors"
               >
                 {/* Accent marker */}
@@ -71,7 +72,7 @@ export const Experience: React.FC = () => {
             ))}
 
             {/* Education Node */}
-            <div className="p-6 sm:p-8 bg-[#0E0E11] border border-[#27272A] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div data-reveal className="p-6 sm:p-8 bg-[#0E0E11] border border-[#27272A] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
               <div>
                 <span className="text-[10px] font-mono text-[#71717A] uppercase tracking-wider block mb-1">
                   Academic Background

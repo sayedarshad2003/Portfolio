@@ -16,7 +16,7 @@ export const About: React.FC = () => {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mt-12 items-start">
           {/* Col 1-5: Personal Snapshot & Direct Stance */}
-          <div className="lg:col-span-5 space-y-6">
+          <div data-reveal className="lg:col-span-5 space-y-6">
             <h2 className="font-serif text-4xl sm:text-6xl text-[#F4F4F5] tracking-tight leading-none">
               Systems first.<br />
               <span className="italic text-[#A1A1AA]">Clean data second.</span>
@@ -43,7 +43,7 @@ export const About: React.FC = () => {
           </div>
 
           {/* Col 6-12: Human, Plain Narrative */}
-          <div className="lg:col-span-7 space-y-6 font-sans text-sm sm:text-base text-[#D4D4D8] leading-relaxed">
+          <div data-reveal className="lg:col-span-7 space-y-6 font-sans text-sm sm:text-base text-[#D4D4D8] leading-relaxed">
             <p className="text-lg sm:text-xl text-[#F4F4F5] font-light">
               I write software that companies use to run their core operations every single day.
             </p>

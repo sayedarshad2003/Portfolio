@@ -81,7 +81,7 @@ export const Contact: React.FC = () => {
         </div>
 
         {/* Massive Magnetic Email Hero Link */}
-        <div className="py-16 sm:py-24 border-b border-[#27272A]">
+        <div data-reveal className="py-16 sm:py-24 border-b border-[#27272A]">
           <span className="text-xs font-mono uppercase tracking-widest text-[#FF4800] block mb-4">
             Available For Engineering Roles & System Deployments
           </span>

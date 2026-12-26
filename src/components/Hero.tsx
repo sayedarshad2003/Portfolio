@@ -1,6 +1,14 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PERSONAL_INFO } from '../data/portfolioData';
+
+gsap.registerPlugin(ScrollTrigger);
+
+const LINE_1 = 'Architecting';
+const LINE_2 = 'enterprise';
+const LINE_3 = 'runtimes.';
+const TOTAL_CHARS = LINE_1.length + LINE_2.length + LINE_3.length;
 
 interface HeroProps {
   readyToAnimate: boolean;
@@ -8,69 +16,93 @@ interface HeroProps {
 
 export const Hero: React.FC<HeroProps> = ({ readyToAnimate }) => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const titleLine1Ref = useRef<HTMLSpanElement>(null);
-  const titleLine2Ref = useRef<HTMLSpanElement>(null);
-  const titleLine3Ref = useRef<HTMLSpanElement>(null);
   const subtitleRef = useRef<HTMLParagraphElement>(null);
   const statsRef = useRef<HTMLDivElement>(null);
   const sideCardRef = useRef<HTMLDivElement>(null);
+  const [typedCount, setTypedCount] = useState<number>(0);
 
   useEffect(() => {
     if (!readyToAnimate) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (prefersReducedMotion) {
-      gsap.set([titleLine1Ref.current, titleLine2Ref.current, titleLine3Ref.current], {
-        y: '0%',
-        opacity: 1
-      });
+      setTypedCount(TOTAL_CHARS);
       gsap.set([subtitleRef.current, statsRef.current, sideCardRef.current], {
         opacity: 1,
-        y: 0
+        y: 0,
+        x: 0
       });
       return;
     }
 
-    const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
+    const ctx = gsap.context(() => {
+      const counter = { chars: 0 };
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: containerRef.current,
+          start: 'top 90%',
+          end: 'top 25%',
+          scrub: 8,
+          onLeave: () => setTypedCount(TOTAL_CHARS),
+        },
+      });
 
-    // Staggered masked reveal of huge headline lines
-    tl.fromTo(
-      [titleLine1Ref.current, titleLine2Ref.current, titleLine3Ref.current],
-      { y: '115%' },
-      {
-        y: '0%',
-        duration: 1.2,
-        stagger: 0.14,
-        ease: 'power4.out'
-      }
-    );
+      // Typing animation for the 3-line headline
+      tl.to(counter, {
+        chars: TOTAL_CHARS,
+        duration: 1.0,
+        ease: 'none',
+        onUpdate: () => {
+          setTypedCount(Math.round(counter.chars));
+        },
+      });
 
-    // Fade and translate subtitle & side content
-    tl.fromTo(
-      subtitleRef.current,
-      { opacity: 0, y: 30 },
-      { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out' },
-      '-=0.7'
-    );
+      // Fade and translate subtitle & side content
+      tl.fromTo(
+        subtitleRef.current,
+        { opacity: 0, y: 24 },
+        { opacity: 1, y: 0, duration: 0.55, ease: 'power3.out' },
+        '-=0.45'
+      );
 
-    tl.fromTo(
-      statsRef.current,
-      { opacity: 0, y: 25 },
-      { opacity: 1, y: 0, duration: 0.8, ease: 'power3.out' },
-      '-=0.6'
-    );
+      tl.fromTo(
+        statsRef.current,
+        { opacity: 0, y: 20 },
+        { opacity: 1, y: 0, duration: 0.5, ease: 'power3.out' },
+        '-=0.4'
+      );
 
-    tl.fromTo(
-      sideCardRef.current,
-      { opacity: 0, x: 30 },
-      { opacity: 1, x: 0, duration: 1.0, ease: 'power3.out' },
-      '-=0.7'
-    );
+      tl.fromTo(
+        sideCardRef.current,
+        { opacity: 0, x: 24 },
+        { opacity: 1, x: 0, duration: 0.55, ease: 'power3.out' },
+        '-=0.45'
+      );
+    }, containerRef);
 
     return () => {
-      tl.kill();
+      ctx.revert();
     };
   }, [readyToAnimate]);
+
+  const l1 = LINE_1.slice(0, Math.min(typedCount, LINE_1.length));
+  const l2 =
+    typedCount > LINE_1.length
+      ? LINE_2.slice(0, Math.min(typedCount - LINE_1.length, LINE_2.length))
+      : '';
+  const l3 =
+    typedCount > LINE_1.length + LINE_2.length
+      ? LINE_3.slice(0, Math.min(typedCount - LINE_1.length - LINE_2.length, LINE_3.length))
+      : '';
+
+  const activeLine =
+    typedCount < LINE_1.length
+      ? 1
+      : typedCount < LINE_1.length + LINE_2.length
+        ? 2
+        : typedCount < TOTAL_CHARS
+          ? 3
+          : 0;
 
   return (
     <section
@@ -107,20 +139,36 @@ export const Hero: React.FC<HeroProps> = ({ readyToAnimate }) => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 my-auto py-12 items-end">
           {/* Col 1-9: Huge Oversized Display Headline (10-14vw) */}
           <div className="lg:col-span-8 xl:col-span-9">
-            <h1 className="font-serif tracking-tight text-[#F4F4F5] leading-[0.88] select-none text-[12vw] sm:text-[11vw] lg:text-[7.5vw] xl:text-[8vw]">
-              <span className="line-mask block">
-                <span ref={titleLine1Ref} className="block transform translate-y-full">
-                  Architecting
-                </span>
+            <h1
+              aria-label="Architecting enterprise runtimes."
+              className="relative font-serif tracking-tight text-[#F4F4F5] leading-[0.88] select-none text-[12vw] sm:text-[11vw] lg:text-[7.5vw] xl:text-[8vw]"
+            >
+              {/* Invisible placeholder reserves exact height to prevent layout shift */}
+              <span aria-hidden="true" className="invisible block">
+                <span className="block">{LINE_1}</span>
+                <span className="block italic">{LINE_2}</span>
+                <span className="block">{LINE_3}</span>
               </span>
-              <span className="line-mask block">
-                <span ref={titleLine2Ref} className="block transform translate-y-full italic text-[#A1A1AA]">
-                  enterprise
+
+              {/* Typed overlay */}
+              <span aria-hidden="true" className="absolute inset-0 block">
+                <span className="block">
+                  {l1}
+                  {activeLine === 1 && (
+                    <span className="inline-block w-[0.06em] h-[0.82em] bg-[#FF4800] align-baseline ml-1 animate-pulse" />
+                  )}
                 </span>
-              </span>
-              <span className="line-mask block">
-                <span ref={titleLine3Ref} className="block transform translate-y-full text-[#F4F4F5]">
-                  runtimes.
+                <span className="block italic text-[#A1A1AA]">
+                  {l2}
+                  {activeLine === 2 && (
+                    <span className="inline-block w-[0.06em] h-[0.82em] bg-[#FF4800] align-baseline ml-1 animate-pulse" />
+                  )}
+                </span>
+                <span className="block text-[#F4F4F5]">
+                  {l3}
+                  {activeLine === 3 && (
+                    <span className="inline-block w-[0.06em] h-[0.82em] bg-[#FF4800] align-baseline ml-1 animate-pulse" />
+                  )}
                 </span>
               </span>
             </h1>
