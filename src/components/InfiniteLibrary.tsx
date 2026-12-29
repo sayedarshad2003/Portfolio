@@ -31,19 +31,32 @@ export const InfiniteLibrary = React.forwardRef<{ pick: (index: number) => void 
   const N = COUNT * Math.ceil(14 / COUNT);
   const STEP = 360 / N;
   const R = Math.round((N * 172) / (2 * Math.PI));
+  const root = useRef<HTMLDivElement>(null);
   const ring = useRef<HTMLDivElement>(null);
   const books = useRef<(HTMLButtonElement | null)[]>([]);
-  const s = useRef({ angle: 0, target: 0, x: 0, moved: 0, down: false, hold: false, idle: 0 });
+  const s = useRef({ angle: 0, target: 0, x: 0, y: 0, moved: 0, down: false, hold: false, idle: 0, visible: true, lastAngle: Number.NaN });
   const [active, setActive] = useState(0); // front slot in the ring
 
   useEffect(() => {
     const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     let last = -1;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        s.current.visible = entries[0]?.isIntersecting ?? true;
+      },
+      { threshold: 0 }
+    );
+    if (root.current) observer.observe(root.current);
+
     const tick = (_: number, dt: number) => {
       const v = s.current;
+      if (!v.visible) return;
       v.idle += dt;
       if (!calm && !v.hold && !v.down && v.idle > 2500) v.target -= dt * 0.004;
       v.angle += (v.target - v.angle) * (calm ? 1 : Math.min(1, dt / 160));
+      if (Math.abs(v.angle - v.lastAngle) < 0.005) return;
+      v.lastAngle = v.angle;
+
       ring.current!.style.transform = `translateZ(${-R}px) rotateX(-4deg) rotateY(${v.angle}deg)`;
       const front = ((Math.round(-v.angle / STEP) % N) + N) % N;
       books.current.forEach((el, i) => {
@@ -56,7 +69,10 @@ export const InfiniteLibrary = React.forwardRef<{ pick: (index: number) => void 
       if (front !== last) { last = front; setActive(front); onActive(front % COUNT); }
     };
     gsap.ticker.add(tick);
-    return () => gsap.ticker.remove(tick);
+    return () => {
+      observer.disconnect();
+      gsap.ticker.remove(tick);
+    };
   }, []);
 
   const goTo = (target: number) => { s.current.target = target; s.current.idle = 0; };
@@ -74,6 +90,7 @@ export const InfiniteLibrary = React.forwardRef<{ pick: (index: number) => void 
 
   return (
     <div
+      ref={root}
       onPointerEnter={(e) => { if (e.pointerType === 'mouse') s.current.hold = true; }}
       onPointerLeave={() => { s.current.hold = false; release(); }}
       onKeyDown={(e) => {
@@ -82,23 +99,28 @@ export const InfiniteLibrary = React.forwardRef<{ pick: (index: number) => void 
       }}
     >
       <div
-        className="relative h-[520px] overflow-hidden select-none cursor-grab active:cursor-grabbing"
+        className="relative h-[400px] sm:h-[520px] overflow-hidden select-none cursor-grab active:cursor-grabbing"
         style={{ perspective: 1300, touchAction: 'pan-y', maskImage: 'linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)' }}
-        onPointerDown={(e) => Object.assign(s.current, { down: true, x: e.clientX, moved: 0 })}
+        onPointerDown={(e) => Object.assign(s.current, { down: true, x: e.clientX, y: e.clientY, moved: 0 })}
         onPointerMove={(e) => {
           const v = s.current;
           if (!v.down) return;
           const dx = e.clientX - v.x;
+          const dy = e.clientY - v.y;
           v.x = e.clientX;
+          v.y = e.clientY;
+          if (Math.abs(dy) > Math.abs(dx) * 1.4 && v.moved < 8) return;
           v.moved += Math.abs(dx);
-          goTo(v.target + dx * 0.18);
+          goTo(v.target + dx * 0.22);
         }}
         onPointerUp={release}
         onPointerCancel={release}
       >
         <div ref={ring} className="absolute inset-0" style={{ transformStyle: 'preserve-3d' }}>
-          <Spines y={-255} n={N} r={R} />
-          <Spines y={140} n={N} r={R} />
+          <div className="hidden md:block">
+            <Spines y={-255} n={N} r={R} />
+            <Spines y={140} n={N} r={R} />
+          </div>
           {Array.from({ length: N }, (_, i) => {
             const p = items[i % COUNT];
             return (

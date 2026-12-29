@@ -9,7 +9,8 @@ const calm = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches
 export function useFx() {
   useEffect(() => {
     if (calm()) return;
-    const ctx = gsap.context(() => {
+    const mm = gsap.matchMedia();
+    mm.add('(min-width: 768px)', () => {
       const each = (name: string, fn: (el: HTMLElement) => void) =>
         gsap.utils.toArray<HTMLElement>(`[data-fx="${name}"]`).forEach(fn);
       const at = (el: HTMLElement) => ({ trigger: el, start: 'top 80%', once: true });
@@ -34,7 +35,7 @@ export function useFx() {
           { outline: '2px dashed rgba(255,72,0,1)', outlineOffset: 6, duration: 0.5, delay: 0.3 })
         .to(el, { x: -10, y: -10, rotate: -1.5, boxShadow: '14px 14px 0 #FF4800', duration: 0.45, ease: 'back.out(2)' }));
     });
-    return () => ctx.revert();
+    return () => mm.revert();
   }, []);
 }
 

@@ -123,25 +123,32 @@ export const Experience: React.FC = () => {
               </div>
             ))}
 
-            {/* Education Node */}
-            <div data-reveal className="p-6 sm:p-8 bg-[#0E0E11] border border-[#27272A] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-              <div>
-                <span className="text-[10px] font-mono text-[#71717A] uppercase tracking-wider block mb-1">
-                  Academic Background
-                </span>
-                <h4 className="font-serif text-2xl text-[#F4F4F5]">
-                  {EDUCATION[0].degree}
-                </h4>
-                <div className="text-xs font-mono text-[#A1A1AA] mt-1">
-                  {EDUCATION[0].institution}
-                </div>
-              </div>
+            {/* Academic Background */}
+            <div data-reveal className="space-y-4">
+              {EDUCATION.map((edu, idx) => (
+                <div
+                  key={idx}
+                  className="p-6 sm:p-8 bg-[#0E0E11] border border-[#27272A] flex flex-col sm:flex-row sm:items-center justify-between gap-6"
+                >
+                  <div>
+                    <span className="text-[10px] font-mono text-[#71717A] uppercase tracking-wider block mb-1">
+                      Academic Background
+                    </span>
+                    <h4 className="font-serif text-2xl text-[#F4F4F5]">
+                      {edu.degree}
+                    </h4>
+                    <div className="text-xs font-mono text-[#A1A1AA] mt-1">
+                      {edu.institution}
+                    </div>
+                  </div>
 
-              <div className="text-left sm:text-right">
-                <span className="text-xs font-mono text-[#F4F4F5] bg-[#18181C] px-3 py-1.5 border border-[#27272A]">
-                  Expected Completion: {EDUCATION[0].year}
-                </span>
-              </div>
+                  <div className="text-left sm:text-right">
+                    <span className="text-xs font-mono text-[#F4F4F5] bg-[#18181C] px-3 py-1.5 border border-[#27272A]">
+                      {edu.year}
+                    </span>
+                  </div>
+                </div>
+              ))}
             </div>
           </div>
         </div>

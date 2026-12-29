@@ -2,6 +2,7 @@ import React, { useEffect, useRef } from 'react';
 import { TECHNICAL_SKILLS } from '../data/portfolioData';
 
 export const SkillsMarquee: React.FC = () => {
+  const sectionRef = useRef<HTMLElement>(null);
   const marqueeRef1 = useRef<HTMLDivElement>(null);
   const marqueeRef2 = useRef<HTMLDivElement>(null);
 
@@ -16,9 +17,11 @@ export const SkillsMarquee: React.FC = () => {
     let x2 = 0;
     let velocity = 1;
     let lastScrollY = window.scrollY;
-    let animationFrameId: number;
+    let animationFrameId: number | null = null;
+    let isVisible = false;
 
     const onScroll = () => {
+      if (!isVisible) return;
       const currentScrollY = window.scrollY;
       const delta = Math.abs(currentScrollY - lastScrollY);
       velocity = Math.min(8, 1 + delta * 0.12);
@@ -28,6 +31,8 @@ export const SkillsMarquee: React.FC = () => {
     window.addEventListener('scroll', onScroll, { passive: true });
 
     const animate = () => {
+      animationFrameId = null;
+      if (!isVisible) return;
       // Decay velocity back to normal base speed
       velocity += (1 - velocity) * 0.05;
 
@@ -51,16 +56,30 @@ export const SkillsMarquee: React.FC = () => {
       animationFrameId = requestAnimationFrame(animate);
     };
 
-    animationFrameId = requestAnimationFrame(animate);
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible && animationFrameId === null) {
+          lastScrollY = window.scrollY;
+          animationFrameId = requestAnimationFrame(animate);
+        } else if (!isVisible && animationFrameId !== null) {
+          cancelAnimationFrame(animationFrameId);
+          animationFrameId = null;
+        }
+      },
+      { threshold: 0 }
+    );
+    if (sectionRef.current) observer.observe(sectionRef.current);
 
     return () => {
+      observer.disconnect();
       window.removeEventListener('scroll', onScroll);
-      cancelAnimationFrame(animationFrameId);
+      if (animationFrameId !== null) cancelAnimationFrame(animationFrameId);
     };
   }, []);
 
   return (
-    <section id="skills" className="relative bg-[#0B0B0C] border-b border-[#27272A]/70 py-24 overflow-hidden">
+    <section ref={sectionRef} id="skills" className="relative bg-[#0B0B0C] border-b border-[#27272A]/70 py-24 overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8 mb-12">
         <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-[#27272A]/50 text-xs font-mono text-[#71717A]">
           <div className="flex items-center gap-3">

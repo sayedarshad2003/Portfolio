@@ -4,8 +4,8 @@ import { PERSONAL_INFO } from '../data/portfolioData';
 export const Navbar: React.FC = () => {
   const [KolkataTime, setKolkataTime] = useState<string>('');
   const [isScrolled, setIsScrolled] = useState(false);
-  const [scrollProgress, setScrollProgress] = useState(0);
   const [activeSection, setActiveSection] = useState<string>('');
+  const progressBarRef = React.useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const updateTime = () => {
@@ -31,11 +31,19 @@ export const Navbar: React.FC = () => {
     updateTime();
     const interval = setInterval(updateTime, 1000);
 
+    let lastScrolled = false;
     const onScroll = () => {
       const y = window.scrollY;
-      setIsScrolled(y > 40);
-      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-      setScrollProgress(maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0);
+      const nextScrolled = y > 40;
+      if (nextScrolled !== lastScrolled) {
+        lastScrolled = nextScrolled;
+        setIsScrolled(nextScrolled);
+      }
+      if (progressBarRef.current) {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = maxScroll > 0 ? Math.min(1, Math.max(0, y / maxScroll)) : 0;
+        progressBarRef.current.style.transform = `scaleX(${progress})`;
+      }
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -121,9 +129,10 @@ export const Navbar: React.FC = () => {
       </div>
       {/* Hairline Scroll Progress Bar */}
       <div
+        ref={progressBarRef}
         aria-hidden="true"
         className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-[#FF4800] origin-left pointer-events-none"
-        style={{ transform: `scaleX(${scrollProgress})` }}
+        style={{ transform: 'scaleX(0)' }}
       />
     </header>
   );

@@ -45,7 +45,7 @@ export const Hero: React.FC<HeroProps> = ({ readyToAnimate }) => {
           trigger: containerRef.current,
           start: 'top 90%',
           end: 'top 25%',
-          scrub: 8,
+          scrub: 0.6,
           onLeave: () => {
             setTypedCount(TOTAL_CHARS);
             setMetrics({ latency: 40, years: 3, vat: 100 });

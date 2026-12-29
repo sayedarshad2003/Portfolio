@@ -186,12 +186,12 @@ export const EDUCATION: EducationItem[] = [
   {
     degree: "Bachelor of Computer Application",
     institution: "University of Technology, Jaipur",
-    year: "2026"
+    year: "Completed in 2026"
   },
   {
     degree: "Master of Computer Application",
-    institution: "SVGU, Jaipur (Expected)",
-    year: "2028"
+    institution: "Suresh Gyan Vihar University, Jaipur (Distance)",
+    year: "2026 – 2028"
   },
 ];
 
