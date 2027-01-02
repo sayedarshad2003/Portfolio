@@ -6,9 +6,9 @@ import { Crosshairs } from './Effects';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const LINE_1 = 'Architecting';
-const LINE_2 = 'enterprise';
-const LINE_3 = 'runtimes.';
+const LINE_1 = 'Software';
+const LINE_2 = 'for daily';
+const LINE_3 = 'operations.';
 const TOTAL_CHARS = LINE_1.length + LINE_2.length + LINE_3.length;
 
 interface HeroProps {
@@ -167,7 +167,7 @@ export const Hero: React.FC<HeroProps> = ({ readyToAnimate }) => {
           {/* Col 1-9: Huge Oversized Display Headline (10-14vw) */}
           <div className="lg:col-span-8 xl:col-span-9">
             <h1
-              aria-label="Architecting enterprise runtimes."
+              aria-label="Software for daily operations."
               className="relative font-serif tracking-tight text-[#F4F4F5] leading-[0.88] select-none text-[12vw] sm:text-[11vw] lg:text-[7.5vw] xl:text-[8vw]"
             >
               {/* Invisible placeholder reserves exact height to prevent layout shift */}
@@ -205,9 +205,7 @@ export const Hero: React.FC<HeroProps> = ({ readyToAnimate }) => {
               className="mt-8 text-base sm:text-lg md:text-xl text-[#A1A1AA] max-w-2xl font-sans font-light leading-relaxed opacity-0"
               style={{ textWrap: 'balance' }}
             >
-              Software developer with 3+ years delivering multi-tenant platforms, high-concurrency
-              SQL Server schemas, and real-time SignalR communication channels. Engineered production
-              POS, LIMS, HRMS, and live telemetry systems with bilingual EN/AR interfaces.
+              For over three years I’ve worked on software that shop staff, lab teams and restaurant crews use every day. My work includes bilingual checkout screens for retailers in Oman, live kitchen orders and automated Excel reports.
             </p>
           </div>
 
@@ -288,10 +286,10 @@ export const Hero: React.FC<HeroProps> = ({ readyToAnimate }) => {
 
           <div>
             <div className="font-mono text-3xl sm:text-4xl font-bold text-[#FF4800] tabular-nums">
-              {metrics.vat}%
+              Live
             </div>
             <div className="text-xs font-mono text-[#71717A] mt-1">
-              Real-time SignalR sync &amp; atomic SQL transaction integrity
+              Order and dashboard updates via SignalR
             </div>
           </div>
 
