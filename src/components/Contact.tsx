@@ -26,7 +26,7 @@ export const Contact: React.FC = () => {
       } catch {
         const d = new Date();
         const utc = d.getTime() + d.getTimezoneOffset() * 60000;
-        const KolkataDate = new Date(utc + 3600000 * 4);
+        const KolkataDate = new Date(utc + 3600000 * 5.5);
         setKolkataTime(KolkataDate.toTimeString().split(' ')[0]);
       }
     };
@@ -107,9 +107,10 @@ export const Contact: React.FC = () => {
         {/* Massive Magnetic Email Hero Link */}
         <div data-reveal className="py-16 sm:py-24 border-b border-[#27272A]">
           <span className="text-xs font-mono uppercase tracking-widest text-[#FF4800] block mb-4">
-            Available For Engineering Roles & System Deployments
+            Available for remote freelance projects worldwide
           </span>
 
+          <p className="my-5 max-w-xl text-base leading-relaxed text-[#D4D4D8]">Tell me what you need, what you use today and any deadline. I’ll reply with questions or a proposed scope, timeline and price.</p>
           <a
             ref={emailRef}
             href={`mailto:${PERSONAL_INFO.email}`}
@@ -159,7 +160,7 @@ export const Contact: React.FC = () => {
                   rel="noreferrer"
                   className="hover-draw-line text-[#F4F4F5] hover:text-[#FF4800]"
                 >
-                  GitHub (arshadsayed)
+                  GitHub (sayedarshad2003)
                 </a>
               </div>
               <div>
@@ -169,7 +170,7 @@ export const Contact: React.FC = () => {
                   rel="noreferrer"
                   className="hover-draw-line text-[#F4F4F5] hover:text-[#FF4800]"
                 >
-                  LinkedIn (/in/saiyed-arshad)
+                  LinkedIn
                 </a>
               </div>
             </div>
@@ -179,7 +180,7 @@ export const Contact: React.FC = () => {
             <span className="text-[#71717A] uppercase block mb-2">Ahmedabad Station Time</span>
             <div className="flex items-center gap-2 text-[#F4F4F5] text-sm tabular-nums font-semibold">
               <span className="w-2 h-2 rounded-full bg-[#FF4800] animate-pulse" />
-              <span>{KolkataTime || '11:21:00'} GST (UTC+4)</span>
+              <span>{KolkataTime || '11:21:00'} IST (UTC+5:30)</span>
             </div>
             <div className="text-[#71717A] text-[11px] mt-1">
               Coordinates: {PERSONAL_INFO.coordinates}
@@ -190,7 +191,7 @@ export const Contact: React.FC = () => {
         {/* Bottom Credits & Copyright */}
         <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs font-mono text-[#71717A]">
           <div>
-            © {new Date().getFullYear()} Saiyed Arshad. All facts verified against commercial resume.
+            © {new Date().getFullYear()} Saiyed Arshad.
           </div>
           <div className="flex items-center gap-3">
             <span>ASP.NET</span>
