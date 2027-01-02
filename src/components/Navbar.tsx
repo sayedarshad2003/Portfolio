@@ -23,7 +23,7 @@ export const Navbar: React.FC = () => {
         // Fallback for UTC+4
         const d = new Date();
         const utc = d.getTime() + d.getTimezoneOffset() * 60000;
-        const KolkataDate = new Date(utc + 3600000 * 4);
+        const KolkataDate = new Date(utc + 3600000 * 5.5);
         setKolkataTime(KolkataDate.toTimeString().split(' ')[0]);
       }
     };
@@ -48,7 +48,7 @@ export const Navbar: React.FC = () => {
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
 
-    const sectionIds = ['work', 'experience', 'skills', 'about'];
+    const sectionIds = ['services', 'work', 'experience', 'skills', 'about'];
     const sectionObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -88,11 +88,12 @@ export const Navbar: React.FC = () => {
         </a>
 
         {/* Zone 2: 4-6 clean text navigation links */}
-        <nav className="hidden md:flex items-center gap-8 text-xs font-mono uppercase tracking-wider text-[#A1A1AA]">
+        <nav className="hidden md:flex items-center gap-4 xl:gap-8 text-xs font-mono uppercase tracking-wider text-[#A1A1AA]">
           {[
-            { id: 'work', label: 'Selected Work' },
+            { id: 'services', label: 'Services' },
+            { id: 'work', label: 'Work' },
             { id: 'experience', label: 'Experience' },
-            { id: 'skills', label: 'Technical Core' },
+            { id: 'skills', label: 'Skills' },
             { id: 'about', label: 'About' },
           ].map((item) => (
             <a
@@ -123,7 +124,7 @@ export const Navbar: React.FC = () => {
             href="#contact"
             className="px-4 py-2 text-xs font-mono uppercase tracking-wider text-black bg-[#F4F4F5] hover:bg-[#FF4800] hover:text-black transition-colors rounded-none whitespace-nowrap"
           >
-            Initiate Contact
+            Get a quote
           </a>
         </div>
       </div>
