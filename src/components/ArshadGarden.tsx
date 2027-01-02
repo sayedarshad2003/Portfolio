@@ -494,7 +494,7 @@ export const ArshadGarden: React.FC = () => {
               <span className="w-1.5 h-1.5 rounded-full bg-[#FF4800]" />
               <span className="text-[#A1A1AA]">Saiyed Arshad</span>
               <span aria-hidden="true">/</span>
-              <span>Software Developer</span>
+              <span>Freelance .NET Developer</span>
             </div>
             <div className="hidden sm:flex items-center gap-3">
               <span>ASP.NET Core</span>
@@ -507,27 +507,26 @@ export const ArshadGarden: React.FC = () => {
 
           <div className="flex flex-col items-center text-center gap-5 sm:gap-6 mb-4 sm:mb-6">
             <p
-              className="max-w-xl text-sm sm:text-base text-[#A1A1AA] font-sans font-light leading-relaxed"
+              className="max-w-xl text-sm sm:text-base text-[#E4E4E7] font-sans font-normal leading-relaxed"
               style={{ textWrap: 'balance' }}
             >
-              Building multi-tenant enterprise platforms, high-concurrency SQL Server
-              architectures, and real-time web systems.
+              I fix .NET apps, speed up SQL reports and build web tools for businesses and agencies worldwide.
             </p>
 
             <div className="pointer-events-auto flex flex-wrap items-center justify-center gap-3 sm:gap-4">
               <a
-                href="#work"
+                href="#services"
                 data-cursor-interactive="true"
                 className="px-5 py-2.5 text-xs font-mono uppercase tracking-wider bg-[#F4F4F5] text-black hover:bg-[#FF4800] transition-colors"
               >
-                Explore Work →
+                Services →
               </a>
               <a
                 href="#contact"
                 data-cursor-interactive="true"
                 className="px-5 py-2.5 text-xs font-mono uppercase tracking-wider border border-[#27272A] text-[#F4F4F5] hover:border-[#FF4800] hover:text-[#FF4800] transition-colors bg-[#0B0B0C]/70 backdrop-blur-sm"
               >
-                Initiate Contact
+                Get a quote
               </a>
             </div>
           </div>
